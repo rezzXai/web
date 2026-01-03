@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REZZ AI | Nature Blue Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #007bff;
+            --accent: #00f2ff;
+            --glass: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+            --font-main: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            /* Background Langit Biru Cerah */
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ANIMASI BACKGROUND HIDUP --- */
+        .nature-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        /* Awan */
+        .cloud {
+            position: absolute; background: white; border-radius: 50px; opacity: 0.8;
+            filter: blur(10px); animation: moveClouds linear infinite;
+        }
+        .c1 { width: 120px; height: 40px; top: 10%; left: -20%; animation-duration: 30s; }
+        .c2 { width: 180px; height: 60px; top: 25%; left: -30%; animation-duration: 45s; opacity: 0.5; }
+        @keyframes moveClouds { 100% { left: 120%; } }
+
+        /* Burung */
+        .bird {
+            position: absolute; top: 20%; left: -10%; font-size: 1.2rem; color: #333;
+            animation: fly 15s linear infinite;
+        }
+        .b2 { animation-delay: 5s; top: 15%; }
+        @keyframes fly {
+            0% { left: -10%; transform: translateY(0) rotate(10deg); }
+            50% { transform: translateY(-30px) rotate(-10deg); }
+            100% { left: 110%; transform: translateY(0); }
+        }
+
+        /* Pohon Siluet */
+        .tree {
+            position: absolute; bottom: 0; width: 120px; height: 250px;
+            background: url('https://www.pngarts.com/files/1/Tree-PNG-Photo.png') no-repeat bottom;
+            background-size: contain; transform-origin: bottom;
+            animation: treeSway 4s ease-in-out infinite; filter: brightness(0); opacity: 0.3;
+        }
+        .t1 { left: -10px; }
+        .t2 { right: -10px; animation-delay: 1s; }
+        @keyframes treeSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+
+        /* Rumput Bergoyang */
+        .grass {
+            position: absolute; bottom: 0; width: 100%; height: 60px;
+            background: url('https://www.freeiconspng.com/uploads/grass-png-24.png') repeat-x bottom;
+            background-size: contain; filter: brightness(0); opacity: 0.4;
+            animation: grassWave 2s ease-in-out infinite;
+        }
+        @keyframes grassWave { 0%, 100% { transform: skewX(-2deg); } 50% { transform: skewX(2deg); } }
+
+        /* --- UI CONTENT --- */
+        .robot-header {
+            width: 100%; height: 230px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; position: relative; padding-top: 20px;
+        }
+
+        .humanoid { width: 100px; height: 120px; position: relative; animation: float 3.5s ease-in-out infinite; }
+        .h-head { width: 55px; height: 65px; background: #fff; border-radius: 18px; margin: 0 auto; border: 3px solid #1e293b; position: relative; z-index: 2; }
+        .h-visor { width: 40px; height: 18px; background: #000; border-radius: 6px; margin: 20px auto 0; display: flex; justify-content: space-around; align-items: center; }
+        .h-eye { width: 9px; height: 9px; background: #111; border-radius: 50%; position: relative; overflow: hidden; }
+        .h-pupil { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px var(--accent); }
+        .h-body { width: 82px; height: 52px; background: #cbd5e1; border-radius: 12px 12px 28px 28px; margin: -6px auto 0; border: 3px solid #1e293b; position: relative; }
+        .h-arm { width: 16px; height: 42px; background: #94a3b8; border-radius: 10px; position: absolute; top: 12px; border: 2.5px solid #1e293b; }
+        .a-l { left: -13px; transform: rotate(12deg); }
+        .a-r { right: -13px; transform: rotate(-12deg); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        main { flex: 1; padding: 0 20px 110px; z-index: 10; }
+        .page { display: none; animation: slideUp 0.4s ease-out; }
+        .page.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; } }
+
+        .section-title { font-family: 'Syncopate'; font-size: 1rem; margin-bottom: 20px; color: #fff; text-align: center; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .app-card { background: var(--glass); border: 1px solid var(--border); border-radius: 24px; padding: 22px; margin-bottom: 15px; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+
+        /* List Styling */
+        .product-item { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.1); margin-bottom: 12px; padding: 18px; border-radius: 20px; }
+        .contact-link { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.1); padding: 18px; border-radius: 20px; text-decoration: none; color: white; margin-bottom: 12px; transition: 0.2s; }
+        .contact-link:active { transform: scale(0.96); background: rgba(0,0,0,0.2); }
+
+        .price-text { color: #fff; font-weight: 700; font-size: 0.9rem; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 5px; }
+        .btn-order { background: #fff; color: var(--primary); padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.75rem; text-decoration: none; }
+
+        /* Nav */
+        .bottom-nav { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 88%; height: 70px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 25px; border: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .nav-item { color: rgba(255,255,255,0.5); font-size: 1.3rem; transition: 0.3s; cursor: pointer; padding: 10px; }
+        .nav-item.active { color: #fff; transform: translateY(-8px); filter: drop-shadow(0 0 8px var(--accent)); }
+    </style>
+</head>
+<body>
+
+    <div class="nature-layer">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="bird b1"><i class="fas fa-dove"></i></div>
+        <div class="bird b2"><i class="fas fa-dove"></i></div>
+        <div class="tree t1"></div>
+        <div class="tree t2"></div>
+        <div class="grass"></div>
+    </div>
+
+    <header class="robot-header">
+        <div class="humanoid">
+            <div class="h-head">
+                <div class="h-visor">
+                    <div class="h-eye"><div class="h-pupil"></div></div>
+                    <div class="h-eye"><div class="h-pupil"></div></div>
+                </div>
+            </div>
+            <div class="h-body"><div class="h-arm a-l"></div><div class="h-arm a-r"></div></div>
+        </div>
+        <h2 style="font-family:'Syncopate'; font-size: 0.75rem; margin-top: 15px; letter-spacing: 3px;">REZI SYSTEM</h2>
+    </header>
+
+    <main>
+        <div id="home" class="page active">
+            <div class="app-card">
+                <h3 style="margin-bottom: 8px; font-weight: 600;">Welcome</h3>
+                <p style="font-size: 0.85rem; color: #f0f0f0;">I am rezi,Solo dev dengan segala karya nya.</p>
+            </div>
+        </div>
+
+        <div id="about" class="page">
+            <h2 class="section-title">ABOUT</h2>
+            <div class="app-card">
+                <p style="font-size: 0.85rem; line-height: 1.7;">REZI menyediakan solusi bot dan management panel tercepat dengan desain interface yang memanjakan mata.</p>
+            </div>
+        </div>
+
+        <div id="product" class="page">
+            <h2 class="section-title">PRODUCTS</h2>
+            <div class="product-item">
+                <div><h4 style="font-size:0.9rem;">Panel Hosting</h4><p class="price-text">Rp500 - 5k</p></div>
+                <a href="https://t.me/panelzii_bot" class="btn-order">ORDER</a>
+            </div>
+            <div class="product-item">
+                <div><h4 style="font-size:0.9rem;">Instal Panel</h4><p class="price-text">Rp10k</p></div>
+                <a href="https://t.me/panelzii_bot" class="btn-order">ORDER</a>
+            </div>
+             <div class="product-item">
+                <div><h4 style="font-size:0.9rem;">Jasa rename</h4><p class="price-text">Rp10k-50k</p></div>
+                <a href="https://t.me/panelzii_bot" class="btn-order">ORDER</a>
+            </div>
+             <div class="product-item">
+                <div><h4 style="font-size:0.9rem;">Sc tele</h4><p class="price-text">Rp3k-30k</p></div>
+                <a href="https://t.me/panelzii_bot" class="btn-order">ORDER</a>
+            </div>
+            <div class="product-item">
+                <div><h4 style="font-size:0.9rem;">Instal wings</h4><p class="price-text">Rp10k</p></div>
+                <a href="https://t.me/panelzii_bot" class="btn-order">ORDER</a>
+            </div>            
+        </div>
+
+        <div id="store" class="page">
+            <h2 class="section-title">STORE</h2>
+            <div class="app-card">
+                <h4 style="font-weight: 600;">Script AI Premium</h4>
+                <p style="font-size: 0.8rem; opacity: 0.9; margin: 8px 0 15px;">SC REZZXAI.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 15px;">
+                    <span class="price-text" style="font-size: 1rem;">Rp20k Full Up</span>
+                    <a href="https://t.me/ziistr" class="btn-order">BELI</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="page">
+            <h2 class="section-title">CONTACT</h2>
+            <a href="https://youtube.com/@bayuahmad_27" target="_blank" class="contact-link">
+                <div style="display:flex; align-items:center; gap:12px;"><i class="fab fa-youtube" style="color:#ff0000"></i> YouTube</div>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://instagram.com/bayuahmad_27" target="_blank" class="contact-link">
+                <div style="display:flex; align-items:center; gap:12px;"><i class="fab fa-instagram" style="color:#e1306c"></i> Instagram</div>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://t.me/ziistr" target="_blank" class="contact-link">
+                <div style="display:flex; align-items:center; gap:12px;"><i class="fab fa-telegram" style="color:#0088cc"></i> Telegram</div>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://t.me/inforezzXai" target="_blank" class="contact-link">
+                <div style="display:flex; align-items:center; gap:12px;"><i class="fab fa-telegram" style="color:#0088cc"></i> Info & Testimoni</div>
+                <i class="fas fa-chevron-right"></i>
+            </a>   
+            <a href="https://t.me/publicrezzXai" target="_blank" class="contact-link">
+                <div style="display:flex; align-items:center; gap:12px;"><i class="fab fa-telegram" style="color:#0088cc"></i> Room Public</div>
+                <i class="fas fa-chevron-right"></i>
+            </a>            
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <i class="fas fa-home nav-item active" onclick="showPage('home', this)"></i>
+        <i class="fas fa-user-astronaut nav-item" onclick="showPage('about', this)"></i>
+        <i class="fas fa-layer-group nav-item" onclick="showPage('product', this)"></i>
+        <i class="fas fa-shopping-bag nav-item" onclick="showPage('store', this)"></i>
+        <i class="fas fa-headset nav-item" onclick="showPage('contact', this)"></i>
+    </nav>
+
+    <script>
+        const pupils = document.querySelectorAll('.h-pupil');
+
+        // Logic Mata Robot
+        const handleMove = (e) => {
+            let x = (e.type === 'touchmove') ? e.touches[0].clientX : e.clientX;
+            let y = (e.type === 'touchmove') ? e.touches[0].clientY : e.clientY;
+            pupils.forEach(pupil => {
+                const rect = pupil.parentElement.getBoundingClientRect();
+                const px = rect.left + rect.width / 2;
+                const py = rect.top + rect.height / 2;
+                const angle = Math.atan2(y - py, x - px);
+                const dist = Math.min(4, Math.hypot(x - px, y - py) / 25);
+                pupil.style.transform = `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px))`;
+            });
+        };
+        window.addEventListener('mousemove', handleMove);
+        window.addEventListener('touchmove', handleMove);
+
+        // Logic Navigasi
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
